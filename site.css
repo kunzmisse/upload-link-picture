@@ -1,0 +1,78 @@
+:root{--sky:#7cc7ff;--blue:#2b7fff;--deep:#0b2a55;--muted:#4b6a8f;--bg:#eef8ff;--card:rgba(255,255,255,.75);--line:#cfe6fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--deep);font:500 1.05rem/1.7 "Manrope",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Sora","Manrope",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.5rem}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:700 1rem "Sora",sans-serif}
+.brand img{width:38px;height:38px}
+.brand small{display:block;font:600 .7rem "Manrope",sans-serif;color:var(--muted);letter-spacing:.14em}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font-weight:700;text-decoration:none;padding:.9rem 1.8rem;border-radius:99px;border:0;box-shadow:0 10px 30px -10px rgba(43,127,255,.7);transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.small{padding:.55rem 1.2rem;font-size:.95rem}
+.btn.ghost{background:none;color:var(--deep);box-shadow:none;border:1.5px solid var(--sky);margin-left:.6rem}
+
+/* Vitrine */
+.hero{position:relative;isolation:isolate;padding:5rem 0 9rem;overflow:hidden}
+.blobs span{position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.blobs span:nth-child(1){width:420px;height:420px;background:var(--sky);top:-80px;left:-80px}
+.blobs span:nth-child(2){width:380px;height:380px;background:#a9b8ff;top:60px;right:-60px;animation-delay:-5s}
+.blobs span:nth-child(3){width:320px;height:320px;background:#9ff0ff;bottom:-60px;left:35%;animation-delay:-9s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.2)}}
+.tag{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.3rem 1rem;font-size:.9rem;color:var(--blue);font-weight:700;margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.5rem,8vw,5.2rem);font-weight:800;max-width:14ch}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--blue),#17b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:46ch;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 2rem}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;display:block}
+.sec{padding:4rem 0;background:#fff}
+.sec.alt{background:var(--bg)}
+.sec h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:.8rem}
+.sec .intro{color:var(--muted);max-width:56ch;margin:0 0 2.2rem}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.6rem;backdrop-filter:blur(6px)}
+.card .n{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--blue));color:#fff;font:700 1rem "Sora",sans-serif;margin-bottom:.9rem}
+.card h3{font-size:1.25rem;margin-bottom:.4rem}
+.card p{margin:0;color:var(--muted)}
+.notice{background:linear-gradient(135deg,#e3f3ff,#d4e6ff);border-radius:24px;padding:2rem}
+.notice p{margin:.5rem 0 0;max-width:62ch;color:var(--muted)}
+.cta{text-align:center;padding:5rem 0}
+.cta h2{margin-bottom:1.4rem}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;text-align:center;background:#fff}
+
+/* Outil */
+.tool{padding:2rem 0 3rem}
+.tool h1{font-size:clamp(2rem,6vw,3.2rem);margin:1rem 0}
+.lead{color:var(--muted);max-width:52ch;margin:0 0 1.6rem}
+#form{display:flex;gap:.5rem;flex-wrap:wrap}
+#url{flex:1;min-width:200px;background:#fff;border:1.5px solid var(--line);color:var(--deep);border-radius:99px;padding:.85rem 1.3rem;font:inherit}
+.status{min-height:1.7rem;color:var(--blue);font-weight:700;margin:.9rem 0}
+.status.err{color:#d6336c}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tab{background:#fff;border:1.5px solid var(--line);color:var(--muted);border-radius:99px;padding:.4rem 1rem}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.actions{display:flex;gap:.5rem;margin-bottom:.8rem}
+.actions button{background:#fff;border:1.5px solid var(--line);color:var(--deep);border-radius:12px;padding:.4rem 1rem}
+pre{background:var(--deep);color:#d9ecff;border-radius:16px;padding:1.1rem;margin:0;max-height:60vh;overflow:auto;font:400 .85rem/1.55 "JetBrains Mono",monospace;white-space:pre;tab-size:2}
+.note{color:var(--muted);font-size:.9rem;max-width:62ch;margin:2rem 0 0;border-top:1px solid var(--line);padding-top:1rem}
+@media(prefers-reduced-motion:reduce){.blobs span{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Envoi de fichiers */
+.drop{display:block;border:2px dashed var(--sky);background:var(--card);border-radius:24px;padding:2.5rem 1.5rem;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.drop:hover,.drop.over{background:#fff;border-color:var(--blue)}
+.drop strong{display:block;font:700 1.3rem "Sora",sans-serif;margin-bottom:.3rem}
+.drop span{color:var(--muted)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+#fname{margin:1rem 0 .5rem;font-weight:700}
+.preview img{max-width:100%;max-height:260px;border-radius:14px;display:block;margin:.5rem 0}
+.preview audio{width:100%;margin:.5rem 0}
+.send{margin-top:.8rem}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.out{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:1.2rem;margin-top:1rem}
+.out input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.6rem .9rem;font:inherit;color:var(--deep);margin:.5rem 0 .8rem}
+.report{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.report summary{cursor:pointer;color:var(--muted)}
+.report input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:.6rem .9rem;font:inherit;margin:.5rem 0}

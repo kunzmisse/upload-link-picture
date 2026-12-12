@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Envoyer un fichier – DEV HACKERS DROP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7cc7ff">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt=""><span>DEV HACKERS<small>DROP</small></span></a>
+    <a class="btn small" href="index.html">Accueil</a>
+  </header>
+  <main class="tool">
+    <h1>Envoie ton fichier</h1>
+    <p class="lead">Photo, son ou document, 10 Mo maximum. Ton lien est valable 30 jours.</p>
+    <label class="drop" id="zone">
+      <strong>Glisse ton fichier ici</strong><span>ou touche pour le choisir</span>
+      <input id="file" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.mp3,.wav,.ogg,.m4a,.pdf,.txt">
+    </label>
+    <p id="fname"></p>
+    <div class="preview" id="prev"></div>
+    <button id="send" class="btn send" type="button" disabled>Créer le lien</button>
+    <p id="status" class="status" role="status"></p>
+    <div class="out" id="out" hidden>
+      <strong>Ton lien est prêt</strong>
+      <input id="link" type="text" readonly aria-label="Lien du fichier">
+      <button id="copy" class="btn small" type="button">Copier le lien</button>
+      <a class="btn small ghost" id="open" href="#" target="_blank" rel="noopener">Ouvrir</a>
+    </div>
+    <details class="report">
+      <summary>Signaler un fichier</summary>
+      <input id="rlink" type="text" placeholder="Lien du fichier" aria-label="Lien du fichier à signaler">
+      <input id="rreason" type="text" placeholder="Pourquoi le signales-tu ?" aria-label="Raison">
+      <button id="rsend" class="btn small" type="button">Envoyer le signalement</button>
+      <p id="rstatus" class="status" role="status"></p>
+    </details>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
